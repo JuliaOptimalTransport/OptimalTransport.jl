@@ -61,7 +61,10 @@ Returns the entropically regularised barycenter of the `μ`, i.e. the histogram 
 where ``\\operatorname{OT}_{ε}(\\mu, \\nu) = \\inf_{\\gamma \\Pi(\\mu, \\nu)} \\langle \\gamma, C \\rangle + \\varepsilon \\Omega(\\gamma)``
 is the entropic optimal transport loss with cost ``C`` and regularisation ``\\epsilon``.
 """
-function sinkhorn_barycenter(μ, C, ε, w, alg::Sinkhorn; kwargs...)
+function sinkhorn_barycenter(
+    μ::AbstractMatrix, C::AbstractMatrix, ε::Real, w::AbstractVector, alg::Sinkhorn;
+    kwargs...
+)
     solver = build_solver(μ, C, ε, w, alg; kwargs...)
     solve!(solver)
     return solution(solver)

@@ -86,7 +86,7 @@ function prestep!(solver::SinkhornSolver{<:SinkhornStabilized}, iter::Int)
             " (" *
             string(iter) *
             "/" *
-            string(maxiter) *
+            string(solver.maxiter) *
             ": absorbing `u` and `v` into `α` and `β`"
 
         # absorb `u` and `v` into `α` and `β`

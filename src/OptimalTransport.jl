@@ -15,7 +15,6 @@ using LogExpFunctions: LogExpFunctions
 using NNlib: NNlib
 
 export SinkhornGibbs, SinkhornStabilized, SinkhornEpsilonScaling
-export SinkhornBarycenterGibbs
 export QuadraticOTNewton
 
 export sinkhorn, sinkhorn2
