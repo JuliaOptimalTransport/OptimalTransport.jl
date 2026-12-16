@@ -170,7 +170,9 @@ returned as three-dimensional array where `γ[:, :, i]` is the optimal transport
 
 See also: [`sinkhorn2`](@ref)
 """
-function sinkhorn(μ, ν, C, ε, alg::Sinkhorn; kwargs...)
+function sinkhorn(
+    μ::AbstractVecOrMat, ν::AbstractVecOrMat, C::AbstractMatrix, ε::Real, alg::Sinkhorn; kwargs...
+)
     # build solver
     solver = build_solver(μ, ν, C, ε, alg; kwargs...)
 

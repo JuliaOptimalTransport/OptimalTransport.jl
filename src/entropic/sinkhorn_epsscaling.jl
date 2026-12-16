@@ -31,7 +31,10 @@ function SinkhornEpsilonScaling(alg::Sinkhorn; factor::Real=1//2, steps::Int=5)
     return SinkhornEpsilonScaling(alg, factor, steps)
 end
 
-function sinkhorn(μ, ν, C, ε, alg::SinkhornEpsilonScaling; kwargs...)
+function sinkhorn(
+    μ::AbstractVecOrMat, ν::AbstractVecOrMat, C::AbstractMatrix, ε::Real,
+    alg::SinkhornEpsilonScaling; kwargs...
+)
     # unpack
     scaling_factor = alg.factor
     scaling_steps = alg.steps
